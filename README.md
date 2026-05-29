@@ -48,7 +48,7 @@
 在 VPS 或本地终端直接粘贴运行：
 
 ```bash
-bash <(curl -sL https://raw.githubusercontent.com/yun8811/session-recorder/main/install.sh)
+bash <(curl -sL https://raw.githubusercontent.com/yun8811/session-recorder/master/install.sh)
 ```
 
 脚本会自动完成：检查 Python → 定位 workspace → 下载 Skill → 验证安装。全程 10 秒搞定。
@@ -56,7 +56,7 @@ bash <(curl -sL https://raw.githubusercontent.com/yun8811/session-recorder/main/
 如果机器上没有 curl，换 wget：
 
 ```bash
-wget -qO- https://raw.githubusercontent.com/yun8811/session-recorder/main/install.sh | bash
+wget -qO- https://raw.githubusercontent.com/yun8811/session-recorder/master/install.sh | bash
 ```
 
 ### 手动安装（适合想自己控制的用户）
