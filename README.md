@@ -43,25 +43,52 @@
 
 ## 安装
 
-### ClawHub 安装（推荐）
+### 一键安装（推荐）
+
+在 VPS 或本地终端直接粘贴运行：
 
 ```bash
-npx clawhub@latest install session-recorder
+bash <(curl -sL https://raw.githubusercontent.com/yun8811/session-recorder/main/install.sh)
 ```
 
-### 手动安装
+脚本会自动完成：检查 Python → 定位 workspace → 下载 Skill → 验证安装。全程 10 秒搞定。
+
+如果机器上没有 curl，换 wget：
 
 ```bash
-git clone https://github.com/yun8811/session-recorder.git \
-  $NANOBOT_WORKSPACE/skills/session-recorder
+wget -qO- https://raw.githubusercontent.com/yun8811/session-recorder/main/install.sh | bash
 ```
 
-确保 `$NANOBOT_WORKSPACE` 指向你的 nanobot workspace（默认 `~/.nanobot/workspace`）。
+### 手动安装（适合想自己控制的用户）
+
+```bash
+# 1. 进入 skills 目录（没有就创建一个）
+cd ~/.nanobot/workspace/skills
+
+# 2. 克隆仓库
+git clone https://github.com/yun8811/session-recorder.git
+
+# 3. 确认装好了（能看到 SKILL.md 就对了）
+ls session-recorder/SKILL.md
+```
+
+如果是 root 用户，把 `~/.nanobot/workspace` 换成 `/root/.nanobot/workspace`。
+
+### 安装后验证
+
+对 AI 助手说一句 **「列出记录」**，如果返回了记录列表（哪怕是空的），就说明装好了。
+
+如果报错，先确认两件事：
+
+```bash
+python3 --version   # 需要 3.8 或以上
+git --version       # 手动安装才需要
+```
 
 ### 前置依赖
 
-- Python 3.8+
-- 标准库即可，无需额外 pip 安装
+- Python 3.8+（标准库即可，不用 pip 装任何东西）
+- git（手动安装需要；一键脚本不需要）
 
 ## 使用
 
